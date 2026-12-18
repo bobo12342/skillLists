@@ -1,0 +1,82 @@
+{
+  "name": "clean_ai_photo_encoding",
+  "description": "Clean encoding-level AI fingerprints from a single photo or a folder of photos by rebuilding RGB pixels, applying micro geometric perturbation, simulating CMOS sensor noise/optics, re-encoding as YCbCr 4:2:0 JPEG, and injecting realistic camera EXIF.",
+  "cli_entrypoint": "python scripts/photo_cleaner.py",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "string",
+        "cli_flag": "--input",
+        "description": "Path to a single input image file or a directory containing images."
+      },
+      "output": {
+        "type": "string",
+        "cli_flag": "--output",
+        "default": "./cleaned_photos",
+        "description": "Destination directory for cleaned JPEG files."
+      },
+      "mode": {
+        "type": "string",
+        "cli_flag": "--mode",
+        "enum": [
+          "light",
+          "standard",
+          "strong"
+        ],
+        "default": "standard",
+        "description": "Cleaning intensity. Use 'light' for portraits, 'standard' for general use, 'strong' for strict anti-detection."
+      },
+      "device": {
+        "type": "integer",
+        "cli_flag": "--device",
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "Pin camera EXIF profile: 0=iPhone 15 Pro, 1=iPhone 16 Pro, 2=Xiaomi 14 Ultra, 3=Sony A7M4, 4=Xiaomi 13. Recommended to pin for multi-photo sets."
+      },
+      "exif_template": {
+        "type": "string",
+        "cli_flag": "--exif-template",
+        "description": "Optional path to a real smartphone/camera JPEG to clone full EXIF via exiftool."
+      },
+      "no_exif": {
+        "type": "boolean",
+        "cli_flag": "--no-exif",
+        "default": false,
+        "description": "If true, export clean JPEG with zero EXIF metadata."
+      },
+      "camera_name": {
+        "type": "boolean",
+        "cli_flag": "--camera-name",
+        "default": false,
+        "description": "If true, rename outputs as IMG_YYYYMMDD_HHMMSS_xxx.jpg."
+      },
+      "no_keep_size": {
+        "type": "boolean",
+        "cli_flag": "--no-keep-size",
+        "default": true,
+        "description": "If true, keep cropped non-standard dimensions instead of resizing back to standard AI resolutions."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "cli_flag": "--dry-run",
+        "default": false,
+        "description": "If true, preview planned input/output mappings without writing files."
+      },
+      "json_output": {
+        "type": "boolean",
+        "cli_flag": "--json-output",
+        "default": true,
+        "description": "Always enable when called by an AI agent to receive structured JSON stdout."
+      }
+    },
+    "required": [
+      "input"
+    ]
+  }
+}
