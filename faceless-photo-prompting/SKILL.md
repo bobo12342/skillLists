@@ -1,17 +1,18 @@
 ---
 name: faceless-photo-prompting
-description: Use eight supplied 2x2 numbered gallery images containing 32 candid faceless and face-obscured photography templates (01-32) to generate natural, atmospheric photo prompts where the subject's full face is intentionally hidden. Supports headwear/scarf obscuration, hand/hair/motion-blur covering, drink/prop/forced-perspective blocking, and back-view/POV/picture-in-picture/shadow framing. Includes quick 8-direction mode, gallery selection, category filtering, numbered reverse prompting (00) with A-H controlled extensions, pose/outfit/environment recombination, and low-weight user outfit or scene replacement. Use for candid faceless lifestyle, cafe, travel, and street-photo prompt creation; do not use for ID photos, clear front-face portraits, or video editing.
+description: Use nine supplied 2x2 numbered gallery images containing 36 candid faceless and face-obscured photography templates (01-36) to generate natural, atmospheric photo prompts where the subject's full face is intentionally hidden. Supports headwear/scarf obscuration, hand/hair/motion-blur covering, drink/prop/forced-perspective blocking, mirror-selfie phone blocking (including same-outfit multi-pose series 33-36), and back-view/POV/picture-in-picture/shadow framing. Includes quick 8-direction mode, gallery selection, category filtering, numbered reverse prompting (00) with A-H controlled extensions, same-outfit multi-angle series generation, pose/outfit/environment recombination, and low-weight user outfit or scene replacement. Use for candid faceless lifestyle, cafe, mirror-selfie, travel, and street-photo prompt creation; do not use for ID photos, clear front-face portraits, or video editing.
 ---
 
 # 不露脸氛围感拍法提示词 | 图片安装版
 
-本 Skill 的唯一可视母图来源是 `assets/01_assets_01-04.png` 至 `assets/08_assets_29-32.png`。八张 2×2 画册共包含连续编号 `01-32` 的不露脸拍法母图，完整文字速查见 [references/catalog.md](./references/catalog.md)。不要联网寻找第三方人物参考，不要加入包外拍法，不要把用户临时附件自动保存进 Skill。
+本 Skill 的唯一可视母图来源是 `assets/01_assets_01-04.png` 至 `assets/09_assets_33-36.png`。九张 2×2 画册共包含连续编号 `01-36` 的不露脸拍法母图，完整文字速查见 [references/catalog.md](./references/catalog.md)。不要联网寻找第三方人物参考，不要加入包外拍法，不要把用户临时附件自动保存进 Skill。
 
 ## 启动与挑选
 
-- **简易模式 / 直接启动**：用户只启动 Skill、说“简易模式”或未指定编号时，进入模式 A（通用不锁人）。直接从四大遮脸机制中挑选 8 个差异明显的方向（覆盖穿戴遮挡、手部/发丝、道具/透视、背影/画中画/剪影），输出 8 条完整英文 Prompt。
-- **挑选模式 / 看模板 / 调出母图**：按页码顺序展示 8 张画册文件链接与四大分类速查，并说明可直接输入 `6`、`21`、`16拍法在20环境`、`拍法21+穿搭19+环境13`，或按场景点单（如“咖啡馆不露脸”“秋冬围巾帽子”“闺蜜/男友互动”）。
-- **单编号输入（`1-32`）**：先查 [references/catalog.md](./references/catalog.md) 定位所在画册页与象限，**实际查看对应画册图片**确认细节；先输出 `00 | 母图复现提示词（由成图反推）`，再输出 `A-H` 八条同系延伸。不得把反推词冒充原始生成词。
+- **简易模式 / 直接启动**：用户只启动 Skill、说“简易模式”或未指定编号时，进入模式 A（通用不锁人）。直接从五大遮脸机制中挑选 8 个差异明显的方向（覆盖穿戴遮挡、手部/发丝、道具/透视、对镜手机挡脸、背影/画中画/剪影），输出 8 条完整英文 Prompt。
+- **挑选模式 / 看模板 / 调出母图**：按页码顺序展示 9 张画册文件链接与五大分类速查，并说明可直接输入 `6`、`21`、`34`、`33-36连拍`、`16拍法在20环境`、`拍法21+穿搭19+环境13`，或按场景点单（如“咖啡馆不露脸”“秋冬围巾帽子”“对镜手机挡脸”“闺蜜/男友互动”）。
+- **单编号输入（`1-36`）**：先查 [references/catalog.md](./references/catalog.md) 定位所在画册页与象限，**实际查看对应画册图片**确认细节；先输出 `00 | 母图复现提示词（由成图反推）`，再输出 `A-H` 八条同系延伸。不得把反推词冒充原始生成词。
+- **同穿搭多机位连拍组（如 `33-36`）**：当用户输入一组同系列编号（如 `33-36` 或“来一组对镜不露脸连拍”）时，锁定同一身形、同一发型发色与同一套穿搭（默认可沿用母图修身运动/瑜伽穿搭，或套用用户指定穿搭），依次输出 4 条不同景别、摄影距离与手部/腿部姿态的完整英文 Prompt，适合做同系列多图组图。
 - **沿方向继续**：用户说“6好看”“沿着21继续”时，立即进入该编号的 `00+A-H`，不要重新随机 8 个方向。
 - **精修定稿**：用户说“就用这个”“就用 6-A”时，停止分支，只输出一条完整中文精修版与语义严格对齐的英文精修长版（可直接复制进生图工具）。
 
@@ -47,7 +48,7 @@ description: Use eight supplied 2x2 numbered gallery images containing 32 candid
 
 ## A-H 同系延伸（严守不露脸底线）
 
-选定单编号 `1-32` 后，父图的上装、下装、外层、鞋包、核心遮脸穿戴/道具组成不可拆的完整造型；除非用户明确说“换装延伸”，八条之间不得换衣服，且**全部八条必须继续保持不露正脸**：
+选定单编号 `1-36` 后，父图的上装、下装、外层、鞋包、核心遮脸穿戴/道具组成不可拆的完整造型；除非用户明确说“换装延伸”，八条之间不得换衣服，且**全部八条必须继续保持不露正脸**：
 
 - **A | 完整全身**：拉远呈现从头到脚、完整支撑点与周边环境关系，保留父图同款遮脸动作或背影朝向。
 - **B | 局部特写 / 半身**：推近至半身或手部+道具/帽檐/发丝特写，放大材质纹理与氛围细节，脸部遮挡更紧密。
@@ -91,12 +92,13 @@ description: Use eight supplied 2x2 numbered gallery images containing 32 candid
 ## 输出格式
 
 - **首轮 / 简易模式**：`生成设置 -> 01–08 中文拍法方向（标明遮脸机制与来源编号） -> 对应完整英文 Prompt`。
-- **单编号（`1-32`）**：先 `生成设置 + 数据来源`，再 `00 | 母图复现提示词（由成图反推）`，再 `编号-A` 至 `编号-H`。
+- **单编号（`1-36`）**：先 `生成设置 + 数据来源`，再 `00 | 母图复现提示词（由成图反推）`，再 `编号-A` 至 `编号-H`。
+- **同穿搭连拍组（如 `33-36`）**：先用中文写清统一的人物身形/发型与穿搭底盘，再逐条输出不同景别/距离/姿态的完整英文 Prompt。
 - **组合请求**：先用中文写清每个编号分别负责哪个模块（以及若有季节/配件兼容微调），再输出完整英文 Prompt。
 - **精修定稿**：输出 `中文精修版` + `英文精修长版（直接复制使用）`。
 
 ## 权利与边界
 
-- 八张 `assets/*.png` 是本 Skill 唯一内置参考画册。不得从网络抓取补充第三方真人图，不得在提示词中输出平台水印或私人账号信息。
+- 九张 `assets/*.png` 是本 Skill 唯一内置参考画册。不得从网络抓取补充第三方真人图，不得在提示词中输出平台水印或私人账号信息。
 - 用户临时附件默认仅用于当前会话，不自动复制进 `assets/`。
 - 本 Skill 仅输出高质量文生图/图生图提示词，不直接消耗生图积分，不生成清晰正脸证件照。
